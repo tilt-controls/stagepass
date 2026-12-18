@@ -5,6 +5,8 @@ import nl.pluralsight.stagepass.model.Booking;
 import nl.pluralsight.stagepass.model.Concert;
 import nl.pluralsight.stagepass.repository.BookingRepository;
 import nl.pluralsight.stagepass.repository.ConcertRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,6 +49,9 @@ public class BookingService {
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
+        if (concert.getAvailableSeats() < booking.getNumberOfTickets()) {
+            throw new  InsufficientSeatsException("Not enough seats available.");
+        }
         concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
         return bookingRepository.save(booking);
