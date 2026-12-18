@@ -47,6 +47,7 @@ public class BookingService {
         // Set booking date and concert reference
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
+        concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
 
         return bookingRepository.save(booking);
     }
